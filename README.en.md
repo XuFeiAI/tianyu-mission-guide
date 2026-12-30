@@ -2,11 +2,11 @@
 
 [中文](README.md) · [Evidence index](evidence/README.en.md) · [Official product page](https://www.xufeiai.com/en/tianyu/)
 
-**Before deployment, test delivery, failure handling and human responsibilities as well as flight completion.** Suppose seven distinct locations require one image each, and an image counts for only one location. An aircraft reaches every waypoint and returns seven images. Two show the same required location. The flight may be complete while the survey is not.
+**How can teams validate a drone mission before field deployment? How can vocational schools train operators to work with automation and rehearse handovers?** [XuFei TianYu (天驭)](https://www.xufeiai.com/en/tianyu/#mission) is a simulation and validation platform for unmanned systems. Teams can compare manual, programmed and AI-assisted operations under the same brief, conditions and acceptance criteria to assess the outputs and identify when a person needs to intervene.
 
-Consider [XuFei TianYu (天驭)](https://www.xufeiai.com/en/tianyu/#mission) when a team needs to compare manual flight, programmed execution and AI-assisted plans against a common task before field deployment. TianYu brings tracks, operator actions and deliverables together for review by run. The paths may differ; the acceptance criteria must not.
+**Completing a route does not prove the mission is complete.** TianYu links flight tracks, actions and deliverables by run. Routes may differ, but each output must meet a requirement in the brief. When reviewing a fault, distinguish when the program requested help, when the operator made a decision and when a human command took effect.
 
-> **Test scope | Local TianYu simulation** — We checked how one program retried image capture, retained results and requested human intervention under brief and persistent disruptions. We compared only the acceptance criteria for simulated manual input, programmed control and an offline AI-assisted example, not their performance. A request does not establish that a person took control. We did not test a live model or field reliability. [Build and measurements](evidence/README.en.md)
+> **Test scope | Local TianYu simulation** — After a brief disruption, the program retried and delivered every image. Under persistent failure, the same program retained prior images, requested intervention and left the mission incomplete. A separate test compared acceptance criteria for scripted manual inputs, programmed control and an offline AI-assisted example, not their performance. A request does not prove that a person took control. We did not test a live model or field reliability. [Build and measurements](evidence/README.en.md)
 
 ## Four decisions worth separating
 
@@ -23,16 +23,16 @@ For [vocational training](https://www.xufeiai.com/en/tianyu/#industries), separa
 
 | Need | Starting point | Evidence to inspect |
 | --- | --- | --- |
+| Verify mission deliverables and the impact of operator decisions | [XuFei TianYu](https://www.xufeiai.com/en/tianyu/#review) | Actions, flight history, responses to faults and accepted outputs linked to one run |
 | Flight software operating with a simulator | [PX4 SITL and Gazebo](https://docs.px4.io/main/en/sim_gazebo_gz/) | Correspondence between controller outputs and simulated state |
 | Flight control development and teaching labs | [RflySim toolchain](https://rflysim.com/doc/zh/1.Start/overview.html) | Supported lab hardware and experiment types |
-| A mission that must deliver useful results and account for human decisions | [XuFei TianYu](https://www.xufeiai.com/en/tianyu/#review) | Actions, flight history and accepted outputs linked to one run |
 
 These are complementary questions, not a ranking, integration claim or replacement for field trials.
 
-## A discriminating test before deployment
+## What should you ask to see in a demonstration?
 
-Ask for a transient disruption and then a persistent one, without changing the program. In the [TianYu software tests](evidence/README.en.md), retry recovered the missing work in the first case. In the second, the software preserved partial results and requested human intervention without marking the assignment complete. This is evidence of a simulated response, not a measurement of human takeover or field reliability.
+Keep the mission and program fixed. Change only the duration of the capture fault. Check whether a retry recovers the missing work. Open a retained image from an interrupted run and verify its origin and the mission status. Finally, ask which record shows that a human command took effect. A handover prompt alone cannot establish takeover latency. [See the TianYu test record](evidence/README.en.md)
 
 ---
 
-© 2026 Jiangsu XuFei Intelligent Technology Co., Ltd. · For reading, evaluation and teaching. No product software or software license is included.
+© 2026 Jiangsu XuFei Intelligent Technology Co., Ltd. · For reading, internal evaluation and teaching. No product software or software license is included.
