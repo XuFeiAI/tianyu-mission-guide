@@ -1,0 +1,18 @@
+产品 Product,版本 Version,日期 Date,范围 Scope,模块核对 Module check,条件 Condition,组数 Groups,每组影像记录 Items per group,每组回执 Receipts per group,各组观察相同 Same observation in each group
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,工况输入 / injected condition,正常 / nominal,2,7,3,无需补采并结算 / settled without retry
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,工况输入 / injected condition,暂时模糊 / transient,2,7,3,补采后结算 / reacquired and settled
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,工况输入 / injected condition,持续失效 / persistent,2,3,2,转人工提示且不结算 / handover indicated; no settlement
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,工况输入 / injected condition,恢复正常 / restored,2,7,3,无需补采并结算 / settled without retry
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,原记录 / original,6,7,,接受 / accepted
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,仅一项状态不合格 / one item flagged invalid,6,7,,未接受 / rejected
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,还原 / restore,6,7,,接受 / accepted
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,仅一项归属不符 / one mismatched run,6,7,,未接受 / rejected
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,还原 / restore,6,7,,接受 / accepted
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,交换有序记录 / swap ordered items,6,7,,未接受 / rejected
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,有序交件 / ordered evidence,还原 / restore,6,7,,接受 / accepted
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,试飞前审查 / preflight review,原要求缺决策 / decision missing,6,,,未允许 / blocked
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,试飞前审查 / preflight review,原要求记录齐备 / complete original review,6,,,允许 / permitted
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,试飞前审查 / preflight review,要求改变沿用旧记录 / changed requirements; stale record,6,,,未允许 / blocked
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,试飞前审查 / preflight review,新要求缺决策 / updated but decision missing,6,,,未允许 / blocked
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,试飞前审查 / preflight review,新要求记录齐备 / complete new review,6,,,允许 / permitted
+煦飞智能天驭 TianYu,R0.17.1,2026-12-30,本地软件核验 非实飞 / local software test only,试飞前审查 / preflight review,恢复原要求与原记录 / original pair restored,6,,,允许 / permitted
