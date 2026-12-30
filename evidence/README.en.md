@@ -2,22 +2,26 @@
 
 [中文](README.md) · [TianYu overview](../README.en.md) · [Official product page](https://www.xufeiai.com/en/tianyu/)
 
-[2026-12-30 · TianYu R0.17.1 | Full test record and software screens](2026-12-30/README.en.md) · [Grouped observations](2026-12-30/observations.csv)
+[2026-12-30 · TianYu R0.17.1 | Test methods, screenshots and conditions](2026-12-30/README.en.md) · [Grouped observations (CSV: A, B and C only)](2026-12-30/observations.csv)
 
-## Was the assignment completed?
+## What do execution, acceptance and preflight review each establish?
 
-| Selection question | Local observation | Interpretation |
+| Test and CSV “Module check” value | How to verify the count | Local software findings |
 | --- | --- | --- |
-| [Transient versus persistent failure](../principles/robustness.en.md) | The same program passed preflight. A transient blur was corrected; a persistent failure left 3 images and 2 receipts without settlement | Passing preflight does not guarantee delivery |
-| [Valid outputs](../principles/outcomes.en.md) | Six completed sets, each checked as recorded and after three individual changes, each followed by restoration | 42 acceptance decisions, not 42 flights; counts alone were insufficient |
-| [Human responsibility](../principles/handover.en.md) | Execution can request a human. A separate review lost validity when the requirement changed | A request is not a takeover; prior approval does not automatically carry over |
+| A · [Injected condition](../principles/robustness.en.md) | 4 conditions, each checked in 2 sets of execution records | The program recovered all images after transient blur. Persistent failure left 3 images, 2 acknowledgments and a handover prompt, with no final score. A request does not prove takeover. |
+| B · [Ordered evidence](../principles/outcomes.en.md) | 6 completed sets × 7 checks each (original, 3 changes and a restoration after each) = **42 acceptance decisions** | An invalid status, a link to the wrong run or a violation of the required order led to rejection even when the total count stayed the same. |
+| C · [Preflight review](../principles/handover.en.md) | 6 offline tasks × 6 review conditions each = **36 preflight decisions** | Changing requirements invalidated the old review. A new review restored clearance. No actual reviewer or flight was involved. |
 
-## [Can three modes share an acceptance test?](../principles/comparison.en.md)
+**To verify the totals:** Filter the CSV by “Module check” and sum “Groups” for each test separately. Each “restore” row in B reverses a different change and counts separately. The three tests use different units. Do not add their counts or interpret them as flights.
 
-A separate check on the same date and version used simulated manual input, programmed control and an offline AI-assisted example, each at two execution cadences. Each set tested the original, a missing item, substitution by a duplicate, an order swap, an item assigned to another run and restoration. All six sets accepted only the original and restored records. The 36 decisions agreed on isolated rerun. They concern ordered delivery, not flight counts or mode rankings. Keep them separate from the 42 decisions above.
+## D · [Do three modes apply the same acceptance criteria?](../principles/comparison.en.md)
+
+**Separate test, summarized here and not included in the CSV.** On the same date and build, we tested scripted manual inputs, programmed control and an offline AI-assisted example at two execution rates each. Each set covered the original, a missing item, substitution by a duplicate, an order swap, an item assigned to another run and restoration. The count is 3 modes × 2 rates × 6 record conditions = **36 cross-mode acceptance decisions**.
+
+All six sets accepted only the original and restored records. An isolated rerun agreed. This tests the criteria for ordered deliverables, not which mode performs best. C and D have equal counts but answer different questions: C checks clearance to start; D checks outputs. The 42 decisions in B are also separate from D.
 
 These are local XuFei software checks. They do not measure field reliability, human takeover time, sensor recognition or a live model.
 
 ---
 
-© 2026 Jiangsu XuFei Intelligent Technology Co., Ltd. · For reading, evaluation and teaching. No product software or software license is included.
+© 2026 Jiangsu XuFei Intelligent Technology Co., Ltd. · For reading, internal evaluation and teaching. No product software or software license is included.
